@@ -184,10 +184,12 @@ jobs:
           test "${STATUS_UNMATCHED_API}" -eq 404
           echo "Unmatched API route 404 OK"
 
-          if ! test -f "${DATA_DIR}/assessment.db"; then
-            echo "Expected SQLite DB at ${DATA_DIR}/assessment.db"
+          if ! docker exec assessment-smoke test -f /app/data/assessment.db; then
+            echo "Expected SQLite DB at /app/data/assessment.db"
+            docker logs assessment-smoke
             exit 1
           fi
+          sudo test -f "${DATA_DIR}/assessment.db"
           echo "SQLite persistence OK"
 
           echo "Container logs:"
