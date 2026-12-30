@@ -1,0 +1,10 @@
+{
+  "fixture": true,
+  "description": "Illustrative test trace shape; not captured from a model provider.",
+  "run_id": "fixture-fallback-failure",
+  "events": [
+    {"event": "provider_call_failed", "details": {"provider": "local", "error_type": "ProviderError"}},
+    {"event": "fallback_triggered", "details": {"reason": "ProviderError"}},
+    {"event": "output_quarantined", "details": {"task": "fallback-router", "error_type": "ProviderError"}}
+  ]
+}

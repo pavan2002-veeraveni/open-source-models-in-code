@@ -1,0 +1,50 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "local-serving",
+  "run_id": "fe088eec-99c8-44e3-9153-f9596efc5f88",
+  "status": "succeeded",
+  "duration_ms": 7017.86,
+  "result": {
+    "answer": "Local Large Language Model (LLM) inference refers to the execution of a pre-trained model on-device for real-time processing and responses without sending data to a remote server, ensuring privacy and faster response times.",
+    "provider": "local",
+    "model": "qwen2.5:3b",
+    "latency_ms": 6894.55
+  },
+  "error": null,
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:35:42.409998+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:49.305227+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 6894.549085001927,
+        "total_elapsed_ms": 6989.804456999991,
+        "input_tokens": 42,
+        "output_tokens": 42,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 6.091768944159785
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:49.321235+00:00",
+      "event": "output_validated",
+      "details": {
+        "task": "local-serving",
+        "provider": "local"
+      }
+    }
+  ]
+}

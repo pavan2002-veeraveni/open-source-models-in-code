@@ -1,0 +1,54 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "json",
+  "run_id": "2caf260e-27f7-46c9-9c63-0800fb219d99",
+  "status": "succeeded",
+  "duration_ms": 5917.55,
+  "result": {
+    "action": "final",
+    "args": {
+      "model_quantization": "the process of converting a trained machine learning model into a quantized version, reducing its size and resource usage while maintaining acceptable accuracy through lower precision data representations"
+    },
+    "answer": "Model quantization is the conversion of a trained model to use lower precision (e.g., 8-bit) weights and activations for reduced memory footprint and inference speed.",
+    "provider": "local",
+    "constraint_mode": "json_schema"
+  },
+  "error": null,
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:35:49.468333+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:55.349027+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 5880.269810997561,
+        "total_elapsed_ms": 5888.509263997548,
+        "input_tokens": 41,
+        "output_tokens": 92,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 15.645540588620136
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:55.368423+00:00",
+      "event": "output_validated",
+      "details": {
+        "task": "json",
+        "provider": "local",
+        "constraint_mode": "json_schema"
+      }
+    }
+  ]
+}

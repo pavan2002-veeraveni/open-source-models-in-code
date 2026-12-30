@@ -1,0 +1,99 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "tool-shim",
+  "run_id": "9bc84e2d-e28e-41f2-b60d-dc8a1590a0f9",
+  "status": "succeeded",
+  "duration_ms": 2588.18,
+  "result": {
+    "answer": "qwen2.5 quantization refers to a specific version or variant of Qwen, which is likely a pre-trained language model in the Qwen series. Quantization is a technique used to reduce the precision of the weights and activations in neural networks, making them more efficient for deployment on devices with limited computational resources.",
+    "steps": 2,
+    "provider": "local"
+  },
+  "error": null,
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:35:55.407082+00:00",
+      "event": "step_started",
+      "details": {
+        "step": 1,
+        "step_limit": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:55.420759+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:56.088519+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 667.7236399991671,
+        "total_elapsed_ms": 674.558357000933,
+        "input_tokens": 81,
+        "output_tokens": 21,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 31.450137065727066
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:56.095744+00:00",
+      "event": "tool_executed",
+      "details": {
+        "tool": "lookup",
+        "step": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:56.103758+00:00",
+      "event": "step_started",
+      "details": {
+        "step": 2,
+        "step_limit": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:56.123467+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:57.982666+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 1859.2082189970824,
+        "total_elapsed_ms": 1871.8431489978684,
+        "input_tokens": 138,
+        "output_tokens": 84,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 45.180523161258584
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:35:57.989076+00:00",
+      "event": "output_validated",
+      "details": {
+        "task": "tool-shim",
+        "steps": 2,
+        "provider": "local"
+      }
+    }
+  ]
+}

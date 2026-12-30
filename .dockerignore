@@ -1,0 +1,30 @@
+# Version control & CI
+.git
+.github
+.gitignore
+
+# IDE & OS
+.vscode
+.DS_Store
+Thumbs.db
+
+# Documentation, prompts & fixtures
+*.md
+outputs
+traces
+
+# Backend local artifacts & secrets
+backend/.env
+backend/.env.*
+backend/.venv
+backend/data
+backend/.pytest_cache
+backend/tests
+backend/**/__pycache__
+**/__pycache__
+*.py[cod]
+
+# Frontend local artifacts
+frontend/node_modules
+frontend/dist
+frontend/.vite

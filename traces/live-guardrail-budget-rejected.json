@@ -1,0 +1,29 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "budget-guardrail",
+  "run_id": "b3ec3ac8-7a06-4d13-96dc-b894e26e6ae3",
+  "status": "failed",
+  "duration_ms": 14.03,
+  "result": null,
+  "error": "Input exceeds 12000 character budget",
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:36:01.457539+00:00",
+      "event": "budget_rejected",
+      "details": {
+        "characters": 12001,
+        "maximum": 12000,
+        "estimated_tokens": 3000
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:01.465360+00:00",
+      "event": "output_quarantined",
+      "details": {
+        "task": "json",
+        "error_type": "ValueError"
+      }
+    }
+  ]
+}

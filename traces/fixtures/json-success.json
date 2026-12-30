@@ -1,0 +1,10 @@
+{
+  "fixture": true,
+  "description": "Illustrative test trace shape; not captured from a model provider.",
+  "run_id": "fixture-json-success",
+  "events": [
+    {"event": "provider_call_started", "details": {"provider": "local", "model": "fixture-model", "attempt": 1}},
+    {"event": "provider_call_succeeded", "details": {"provider": "local", "latency_ms": 20}},
+    {"event": "output_validated", "details": {"task": "json"}}
+  ]
+}

@@ -1,0 +1,255 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+
+jobs:
+  backend-ci:
+    name: Backend Checks & Pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile-check Python sources
+        run: python -m compileall -q app tests
+
+      - name: Validate SQL migration schema
+        run: |
+          python -c "
+          import pathlib, sqlite3
+          sql = pathlib.Path('migrations/001_init.sql').read_text(encoding='utf-8')
+          conn = sqlite3.connect(':memory:')
+          conn.executescript(sql)
+          tables = sorted(r[0] for r in conn.execute(\"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'\"))
+          expected = ['benchmark_cases', 'runs', 'traces']
+          assert tables == expected, f'Unexpected tables: {tables}'
+          print('Validated migration tables:', tables)
+          "
+
+      - name: Run pytest suite
+        env:
+          PYTHONPATH: .
+        run: pytest -v --junitxml=pytest-report.xml
+
+      - name: Upload pytest report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-pytest-report
+          path: backend/pytest-report.xml
+          retention-days: 7
+
+  frontend-ci:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build production bundle
+        env:
+          VITE_API_BASE_URL: /api/v1
+        run: npm run build
+
+      - name: Upload frontend dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
+
+  docker-build-and-smoke:
+    name: Build & Smoke-Test Docker Image
+    runs-on: ubuntu-latest
+    needs: [backend-ci, frontend-ci]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image for smoke testing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          load: true
+          push: false
+          tags: open-source-models-assessment:ci
+          build-args: |
+            VITE_API_BASE_URL=/api/v1
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke-test running container
+        run: |
+          set -euo pipefail
+          DATA_DIR="$(mktemp -d)"
+          trap 'docker rm -f assessment-smoke >/dev/null 2>&1 || true; rm -rf "${DATA_DIR}" 2>/dev/null || sudo rm -rf "${DATA_DIR}"' EXIT
+
+          chown 10001:10001 "${DATA_DIR}" 2>/dev/null || sudo chown 10001:10001 "${DATA_DIR}"
+          docker run -d \
+            --name assessment-smoke \
+            -p 127.0.0.1:8000:8000 \
+            -v "${DATA_DIR}:/app/data" \
+            -e DATABASE_PATH=/app/data/assessment.db \
+            open-source-models-assessment:ci
+
+          echo "Waiting for /api/v1/health..."
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/api/v1/health >/tmp/health.json 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          cat /tmp/health.json
+          python3 -c "
+          import json, pathlib
+          data = json.loads(pathlib.Path('/tmp/health.json').read_text())
+          assert data['status'] == 'ok', data
+          assert 'local' in data['providers'] and 'hosted' in data['providers'], data
+          assert 'api_key' not in json.dumps(data).lower(), 'Secret key field leaked in health response'
+          print('Health check OK')
+          "
+
+          curl -fsS http://127.0.0.1:8000/api/v1/tasks >/tmp/tasks.json
+          python3 -c "
+          import json, pathlib
+          tasks = json.loads(pathlib.Path('/tmp/tasks.json').read_text())
+          assert len(tasks) == 5, f'Expected 5 tasks, got {len(tasks)}'
+          print('Tasks endpoint OK:', [t['id'] for t in tasks])
+          "
+
+          HTML="$(curl -fsS http://127.0.0.1:8000/)"
+          echo "${HTML}" | grep -q "Open Models Assessment"
+          echo "SPA index OK"
+
+          STATUS_404="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/v1/runs/does-not-exist)"
+          test "${STATUS_404}" -eq 404
+          echo "Missing run 404 OK"
+
+          STATUS_UNMATCHED_API="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/v1/unknown-route)"
+          test "${STATUS_UNMATCHED_API}" -eq 404
+          echo "Unmatched API route 404 OK"
+
+          if ! test -f "${DATA_DIR}/assessment.db"; then
+            echo "Expected SQLite DB at ${DATA_DIR}/assessment.db"
+            exit 1
+          fi
+          echo "SQLite persistence OK"
+
+          echo "Container logs:"
+          docker logs assessment-smoke
+
+  publish:
+    name: Publish Image to GHCR
+    runs-on: ubuntu-latest
+    needs: [docker-build-and-smoke]
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VITE_API_BASE_URL=/api/v1
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Write deployment summary
+        run: |
+          {
+            echo "### Published Container Image"
+            echo ""
+            echo "**Digest:** \`${{ steps.push.outputs.digest }}\`"
+            echo ""
+            echo "**Tags:**"
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"

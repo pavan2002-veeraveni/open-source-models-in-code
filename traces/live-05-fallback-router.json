@@ -1,0 +1,62 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "fallback-router",
+  "run_id": "c36c46cc-a0c4-4a82-b607-8a7c7386d1e0",
+  "status": "succeeded",
+  "duration_ms": 3397.04,
+  "result": {
+    "action": "final",
+    "args": {
+      "vLLM": "vLLM provides state-of-the-art language understanding and generation capabilities."
+    },
+    "answer": "vLLM provides state-of-the-art language understanding and generation capabilities.",
+    "provider": "local",
+    "fallback": false,
+    "constraint_mode": "json_schema"
+  },
+  "error": null,
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:35:58.042470+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:01.406823+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 3364.4380239966267,
+        "total_elapsed_ms": 3375.8883950031304,
+        "input_tokens": 42,
+        "output_tokens": 59,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 17.536361074029745
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:01.417950+00:00",
+      "event": "local_validation_passed",
+      "details": {
+        "constraint_mode": "json_schema"
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:01.423192+00:00",
+      "event": "output_validated",
+      "details": {
+        "task": "fallback-router",
+        "provider": "local",
+        "fallback": false
+      }
+    }
+  ]
+}

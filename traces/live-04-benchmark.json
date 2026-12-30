@@ -1,0 +1,790 @@
+{
+  "fixture": false,
+  "live_model": "qwen2.5:3b",
+  "task": "benchmark",
+  "run_id": "e7161d8f-f135-483d-97b3-1fe243be9cf8",
+  "status": "succeeded",
+  "duration_ms": 43923.39,
+  "result": {
+    "benchmark_version": "1.0",
+    "prompt_count": 20,
+    "providers": [
+      "local"
+    ],
+    "comparison_complete": false,
+    "cases": [
+      {
+        "index": 1,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 01.",
+        "provider": "local",
+        "latency_ms": 1672.0,
+        "input_tokens": 46,
+        "output_tokens": 60,
+        "tokens_per_second": 35.89,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 2,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 02.",
+        "provider": "local",
+        "latency_ms": 2234.86,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.75,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 3,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 03.",
+        "provider": "local",
+        "latency_ms": 2234.86,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.75,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 4,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 04.",
+        "provider": "local",
+        "latency_ms": 2263.48,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.18,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 5,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 05.",
+        "provider": "local",
+        "latency_ms": 2240.05,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.64,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 6,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 06.",
+        "provider": "local",
+        "latency_ms": 2237.57,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.69,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 7,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 07.",
+        "provider": "local",
+        "latency_ms": 2247.83,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.49,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 8,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 08.",
+        "provider": "local",
+        "latency_ms": 2262.56,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.2,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 9,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 09.",
+        "provider": "local",
+        "latency_ms": 2261.82,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.21,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 10,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 10.",
+        "provider": "local",
+        "latency_ms": 2113.32,
+        "input_tokens": 46,
+        "output_tokens": 93,
+        "tokens_per_second": 44.01,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 11,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 11.",
+        "provider": "local",
+        "latency_ms": 2228.99,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.86,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 12,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 12.",
+        "provider": "local",
+        "latency_ms": 2229.36,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.86,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 13,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 13.",
+        "provider": "local",
+        "latency_ms": 2232.25,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.8,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 14,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 14.",
+        "provider": "local",
+        "latency_ms": 2246.64,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.51,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 15,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 15.",
+        "provider": "local",
+        "latency_ms": 2245.62,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.53,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 16,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 16.",
+        "provider": "local",
+        "latency_ms": 2252.57,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.39,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 17,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 17.",
+        "provider": "local",
+        "latency_ms": 2215.88,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 45.13,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 18,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 18.",
+        "provider": "local",
+        "latency_ms": 2078.8,
+        "input_tokens": 46,
+        "output_tokens": 93,
+        "tokens_per_second": 44.74,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 19,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 19.",
+        "provider": "local",
+        "latency_ms": 1602.45,
+        "input_tokens": 46,
+        "output_tokens": 70,
+        "tokens_per_second": 43.68,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      },
+      {
+        "index": 20,
+        "prompt": "Return JSON with an action and a concise useful answer for benchmark case 20.",
+        "provider": "local",
+        "latency_ms": 2256.98,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "tokens_per_second": 44.31,
+        "quality_pass": true,
+        "cost_usd": null,
+        "status": "ok"
+      }
+    ],
+    "summary": {
+      "local": {
+        "attempted": 20,
+        "count": 20,
+        "empty_count": 0,
+        "failed_count": 0,
+        "error_rate": 0.0,
+        "mean_latency_ms": 2167.89,
+        "mean_tokens_per_second": 44.08,
+        "total_input_tokens": 920,
+        "total_output_tokens": 1916,
+        "quality_pass_rate": 1.0,
+        "total_cost_usd": null,
+        "cost": "unavailable: provider pricing not configured"
+      }
+    },
+    "quality_rubric": "non-empty response; semantic quality requires human review"
+  },
+  "error": null,
+  "events": [
+    {
+      "timestamp": "2026-12-30T16:36:15.580871+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:17.252879+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 1672.000142003526,
+        "total_elapsed_ms": 1680.2232609989005,
+        "input_tokens": 46,
+        "output_tokens": 60,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 35.88516441637567
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:17.299288+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:19.534154+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2234.8632060020464,
+        "total_elapsed_ms": 2261.47365700308,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.745467969330576
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:19.571752+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:21.806489+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2234.857922001538,
+        "total_elapsed_ms": 2249.5231560023967,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.74557376356168
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:21.830246+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:24.093698+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2263.4770160002518,
+        "total_elapsed_ms": 2273.0412460005027,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.1798168451068
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:24.114559+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:26.354591+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2240.050776999851,
+        "total_elapsed_ms": 2248.3875440011616,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.6418451879614
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:26.372295+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:28.610250+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2237.5680670011207,
+        "total_elapsed_ms": 2243.7532959993405,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.69137787348925
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:28.630563+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:30.878347+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2247.830871001497,
+        "total_elapsed_ms": 2255.913036002312,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.48733278382553
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:30.896539+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:33.159273+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2262.5563360015803,
+        "total_elapsed_ms": 2269.165535999491,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.19779450739394
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:33.187912+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:35.449906+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2261.8172639995464,
+        "total_elapsed_ms": 2270.384635998198,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.212236590311946
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:35.485938+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:37.599282+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2113.3203170029446,
+        "total_elapsed_ms": 2126.132820998464,
+        "input_tokens": 46,
+        "output_tokens": 93,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.0065801912557
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:37.625272+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:39.854234+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2228.9851300010923,
+        "total_elapsed_ms": 2235.1747960019566,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.86346663064145
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:39.879048+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:42.108376+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2229.36010599733,
+        "total_elapsed_ms": 2238.3137030010403,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.85592064332014
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:42.133919+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:44.366267+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2232.2494789987104,
+        "total_elapsed_ms": 2237.80702500153,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.797860158917196
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:44.400177+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:46.646660+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2246.6354349999165,
+        "total_elapsed_ms": 2258.162527999957,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.51100451907709
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:46.668529+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:48.914150+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2245.6192420031584,
+        "total_elapsed_ms": 2253.416923002078,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.53114674542825
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:48.939041+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:51.190394+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2252.5703479986987,
+        "total_elapsed_ms": 2259.6939009999915,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.3937300732229
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:51.213459+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:53.429417+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2215.883990000293,
+        "total_elapsed_ms": 2221.679963000497,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 45.12871632778337
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:53.467670+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:55.546473+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2078.802567997627,
+        "total_elapsed_ms": 2095.2318439994997,
+        "input_tokens": 46,
+        "output_tokens": 93,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.73729320508813
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:55.584669+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:57.187003+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 1602.4473990000843,
+        "total_elapsed_ms": 1617.1936040009314,
+        "input_tokens": 46,
+        "output_tokens": 70,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 43.68318114134635
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:57.220987+00:00",
+      "event": "provider_call_started",
+      "details": {
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "timeout_seconds": 60.0,
+        "has_grammar": false
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:59.477434+00:00",
+      "event": "provider_call_succeeded",
+      "details": {
+        "latency_ms": 2256.981195998378,
+        "total_elapsed_ms": 2267.2065240003576,
+        "input_tokens": 46,
+        "output_tokens": 100,
+        "provider": "local",
+        "model": "qwen2.5:3b",
+        "attempt": 1,
+        "tokens_per_second": 44.306970823372275
+      }
+    },
+    {
+      "timestamp": "2026-12-30T16:36:59.490324+00:00",
+      "event": "benchmark_completed",
+      "details": {
+        "benchmark_version": "1.0",
+        "prompt_count": 20,
+        "providers": [
+          "local"
+        ],
+        "comparison_complete": false
+      }
+    }
+  ]
+}

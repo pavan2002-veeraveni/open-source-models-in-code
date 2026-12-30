@@ -1,0 +1,11 @@
+{
+  "fixture": true,
+  "description": "Illustrative test trace shape; not captured from a model provider.",
+  "run_id": "fixture-tool-call",
+  "events": [
+    {"event": "step_started", "details": {"step": 1, "step_limit": 4}},
+    {"event": "tool_executed", "details": {"tool": "lookup", "step": 1}},
+    {"event": "step_started", "details": {"step": 2, "step_limit": 4}},
+    {"event": "output_validated", "details": {"task": "tool-shim"}}
+  ]
+}
