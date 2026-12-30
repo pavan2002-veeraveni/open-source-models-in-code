@@ -235,3 +235,23 @@ def test_estimate_cost_ignores_invalid_or_negative_env_rates(monkeypatch):
     monkeypatch.setenv("HOSTED_INPUT_COST_PER_1M", "0.15")
     assert tasks._estimate_cost("hosted", 1_000_000, 1_000_000) == 0.75
     assert tasks._estimate_cost("local", 1_000_000, 1_000_000) is None
+
+
+def test_local_loopback_on_vercel_fails_fast_with_clear_reason(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    local_p = providers.ModelProvider("local", "http://localhost:11434/v1", "ollama", "qwen2.5:7b-instruct")
+    info = providers.ready(local_p)
+    assert info["configured"] is False
+    assert "Vercel" in info["reason"]
+
+    db.create_run("vercel-loopback", "local-serving")
+    with pytest.raises(providers.ProviderError, match="LOCAL_BASE_URL"):
+        local_p.complete([{"role": "user", "content": "hi"}], "vercel-loopback")
+    events = db.get_traces("vercel-loopback")
+    assert events[-1]["event"] == "provider_call_failed"
+    assert events[-1]["details"]["reason"] == "cloud_loopback_unreachable"
+
+    public_p = providers.ModelProvider("local", "https://api.example-vllm.com/v1", "key", "qwen2.5:7b-instruct")
+    public_info = providers.ready(public_p)
+    assert public_info["configured"] is True
+    assert "reason" not in public_info

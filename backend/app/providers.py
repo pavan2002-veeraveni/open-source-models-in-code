@@ -1,6 +1,8 @@
+import os
 import random
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 from openai import APIConnectionError, APITimeoutError, InternalServerError, OpenAI, RateLimitError
 
@@ -9,10 +11,23 @@ from .config import settings
 
 TRANSIENT_TYPES = (APITimeoutError, APIConnectionError, RateLimitError, InternalServerError, TimeoutError, ConnectionError)
 TRANSIENT_MARKERS = ("timeout", "temporarily", "connection", "429", "500", "502", "503")
+LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
+CLOUD_LOOPBACK_MSG = (
+    "Local loopback endpoint ({url}) is unreachable from Vercel serverless. "
+    "Set a publicly reachable OpenAI-compatible LOCAL_BASE_URL (plus LOCAL_API_KEY and LOCAL_MODEL) "
+    "or configure HOSTED_API_KEY in Vercel Project Environment Variables."
+)
 
 
 class ProviderError(RuntimeError):
     pass
+
+
+def _is_loopback_on_cloud(base_url: str) -> bool:
+    if not os.getenv("VERCEL"):
+        return False
+    host = (urlparse(base_url).hostname or "").lower()
+    return host in LOOPBACK_HOSTS
 
 
 def _is_timeout_error(exc: Exception) -> bool:
@@ -38,7 +53,11 @@ class ModelProvider:
 
     @property
     def configured(self) -> bool:
-        return bool(self.api_key and self.api_key.strip())
+        if not (self.api_key and self.api_key.strip()):
+            return False
+        if self.name == "local" and _is_loopback_on_cloud(self.base_url):
+            return False
+        return True
 
     def complete(
         self,
@@ -48,6 +67,12 @@ class ModelProvider:
         max_tokens: int = 400,
         extra_body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        if self.name == "local" and _is_loopback_on_cloud(self.base_url):
+            db.trace(run_id, "provider_call_failed", {
+                "provider": self.name,
+                "reason": "cloud_loopback_unreachable",
+            })
+            raise ProviderError(CLOUD_LOOPBACK_MSG.format(url=self.base_url))
         if not self.configured:
             raise ProviderError(f"{self.name} provider is not configured")
         total_started = time.perf_counter()
@@ -120,4 +145,7 @@ hosted = ModelProvider("hosted", settings.hosted_base_url, settings.hosted_api_k
 
 
 def ready(provider: ModelProvider) -> dict[str, Any]:
-    return {"configured": provider.configured, "model": provider.model, "endpoint": provider.base_url}
+    info: dict[str, Any] = {"configured": provider.configured, "model": provider.model, "endpoint": provider.base_url}
+    if provider.name == "local" and _is_loopback_on_cloud(provider.base_url):
+        info["reason"] = CLOUD_LOOPBACK_MSG.format(url=provider.base_url)
+    return info
