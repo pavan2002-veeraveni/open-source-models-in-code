@@ -82,15 +82,15 @@ Latest actual terminal result (uses fake providers strictly for test isolation; 
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.13.15, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\chinn\Downloads\open-source-models-assessment-app\backend\.venv\Scripts\python.exe
-collected 60 items
+collected 61 items
 
 tests/test_api.py (8 passed)
-tests/test_edge_cases.py (12 passed)
+tests/test_edge_cases.py (13 passed)
 tests/test_grammar_and_cli.py (7 passed)
 tests/test_providers.py (5 passed)
 tests/test_tasks.py (28 passed)
 
-======================== 60 passed, 1 warning in 8.52s ========================
+======================== 61 passed, 1 warning in 8.93s ========================
 ```
 
 Single-command CLI runner for all 5 tasks (from `backend/`):
@@ -167,7 +167,7 @@ The implementation separates the browser UI, API boundary, task orchestration, p
 
 All provider calls enforce per-call timeouts, capped exponential backoff retries only for transient errors/timeouts, and per-attempt latency measurement so retry sleeps do not distort throughput metrics. Benchmark runs execute 20 fixed, versioned prompts per configured provider, reporting latency, token counts/throughput when supplied, error rate, and pass rate across all attempted cases; cost stays explicitly unavailable unless pricing environment variables are configured. SQLite connections are closed deterministically via a context manager, and trace logging redacts secret-named fields while preserving token metrics.
 
-Automated unit, edge-case/security, grammar/CLI, provider, and FastAPI integration tests cover 60 success, failure, and guardrail paths without external services; however, automated fakes do not replace live local or hosted executions. A practical limitation is that strict JSON Schema support varies across OpenAI-compatible server versions, and semantic benchmark quality requires a documented human rubric beyond non-empty output checks. Future improvements include capturing live Ollama/hosted traces, migrating to a PostgreSQL deployment profile alongside SQLite, integrating the router into a broader multi-tool agent loop, and completing manual repository publication and demo recording.
+Automated unit, edge-case/security, grammar/CLI, provider, and FastAPI integration tests cover 61 success, failure, and guardrail paths without external services; however, automated fakes do not replace live local or hosted executions. A practical limitation is that strict JSON Schema support varies across OpenAI-compatible server versions, and semantic benchmark quality requires a documented human rubric beyond non-empty output checks. Future improvements include capturing live Ollama/hosted traces, migrating to a PostgreSQL deployment profile alongside SQLite, integrating the router into a broader multi-tool agent loop, and completing manual repository publication and demo recording.
 
 ## Workflow pipeline
 

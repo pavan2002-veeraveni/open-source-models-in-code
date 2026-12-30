@@ -6,6 +6,7 @@ Complete technical documentation for the **Topic 16 — Implement Open Source Mo
 
 | Document | Purpose |
 | --- | --- |
+| [PROJECT_DOCUMENT.md](./PROJECT_DOCUMENT.md) | Complete end-to-end assessor-ready project document (planning through implementation, execution, testing, results, and checklist) |
 | [CODEBASE.md](./CODEBASE.md) | Annotated directory tree, module responsibilities, pinned dependencies, and environment variable reference |
 | [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) | Architecture diagrams, API contract, SQLite schema, guardrails design, and CI/CD pipeline design |
 | [IMPLEMENTATION.md](./IMPLEMENTATION.md) | Walkthrough of all 5 assessment tasks, provider adapter, tracing/persistence, frontend UI, Docker, and CI/CD |
@@ -27,7 +28,7 @@ Complete technical documentation for the **Topic 16 — Implement Open Source Mo
 
 ## Current Verification Status
 
-- **Automated tests**: `60 passed, 0 failed` (`pytest -v` in 8.52s across 5 modules; mock providers for test isolation).
+- **Automated tests**: `61 passed, 0 failed` (`pytest -v` in 8.93s across 5 modules; mock providers for test isolation).
 - **Frontend build**: `tsc --noEmit` (`0` errors) and `vite build` (`dist/` built in 2.83s).
 - **Secret scan**: `0` hardcoded credential matches in `backend/app` and `frontend/src`.
 - **Docker image**: Built (`open-source-models-assessment:local`, ~239 MiB, non-root `appuser`).

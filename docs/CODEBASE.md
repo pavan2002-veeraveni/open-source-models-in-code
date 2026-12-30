@@ -28,7 +28,7 @@ open-source-models-assessment-app/
 │   │   └── 001_init.sql           # Relational DDL for runs, traces, and benchmark_cases tables
 │   └── tests/
 │       ├── test_api.py            # 8 FastAPI HTTP integration tests (TestClient)
-│       ├── test_edge_cases.py     # 11 SPA/traversal, CORS, typed SDK error, latency, edge-case & CLI tests
+│       ├── test_edge_cases.py     # 13 SPA/traversal, CORS, typed SDK error, latency, edge-case, Vercel loopback & CLI tests
 │       ├── test_grammar_and_cli.py # 7 unit tests for GBNF grammar, degradation, router policy, CLI, table formatting
 │       ├── test_providers.py      # 5 unit tests for retries, caps, timeouts, usage handling, config
 │       └── test_tasks.py          # 28 unit & guardrail tests for Tasks 1–5, redaction, and secret scan

@@ -25,9 +25,9 @@ Testing combines three layers with zero dependency on live external model endpoi
 | 10 | Config (`providers.py`) | Whitespace `HOSTED_API_KEY="   "` passed `bool(self.api_key)`. | Uses `bool(self.api_key and self.api_key.strip())`. |
 | 11 | Frontend UX (`main.tsx`) | Non-2xx responses rendered as broken result cards; unreachable backend showed `Checking…` forever. | Added `!response.ok` handling in error banner and `healthError` state showing `Unavailable`. |
 
-## Automated Test Inventory (60 Tests)
+## Automated Test Inventory (61 Tests)
 
-### `backend/tests/test_edge_cases.py` (12)
+### `backend/tests/test_edge_cases.py` (13)
 - `test_cors_origins_env_parsing`
 - `test_spa_static_serving_and_path_traversal_blocked`
 - `test_provider_ready_omits_api_key`
@@ -41,6 +41,7 @@ Testing combines three layers with zero dependency on live external model endpoi
 - `test_cli_all_remaining_subcommands_and_failure_exit_code`
 
 - `test_estimate_cost_ignores_invalid_or_negative_env_rates`
+- `test_local_loopback_on_vercel_fails_fast_with_clear_reason`
 
 ### `backend/tests/test_grammar_and_cli.py` (7)
 - `test_gbnf_grammar_contains_required_rules`
@@ -77,7 +78,7 @@ Testing combines three layers with zero dependency on live external model endpoi
 | Verification Check | Actual Result |
 | --- | --- |
 | `backend/.venv/Scripts/python.exe -m compileall -q app tests` | Exit `0` |
-| `backend/.venv/Scripts/pytest.exe -v` | **`60 passed, 1 warning in 8.52s`** (warning is Starlette/AnyIO deprecation inside `TestClient`) |
+| `backend/.venv/Scripts/pytest.exe -v` | **`61 passed, 1 warning in 8.93s`** (warning is Starlette/AnyIO deprecation inside `TestClient`) |
 | SQL migration `backend/migrations/001_init.sql` | `MIGRATION_OK: ['benchmark_cases', 'runs', 'traces']` |
 | `frontend/node_modules/.bin/tsc.cmd --noEmit` | Exit `0` (`0` errors) |
 | `npm run build` (`tsc -b && vite build`) | Exit `0` (`dist/index.html`, CSS, JS built in `2.83s`) |
@@ -93,15 +94,15 @@ Testing combines three layers with zero dependency on live external model endpoi
 platform win32 -- Python 3.13.15, pytest-8.3.5, pluggy-1.7.0
 rootdir: C:\Users\chinn\Downloads\open-source-models-assessment-app\backend
 plugins: anyio-4.17.0
-collecting ... collected 60 items
+collecting ... collected 61 items
 
 tests/test_api.py (8) ............ PASSED
-tests/test_edge_cases.py (12) .... PASSED
+tests/test_edge_cases.py (13) .... PASSED
 tests/test_grammar_and_cli.py (7)  PASSED
 tests/test_providers.py (5) ...... PASSED
 tests/test_tasks.py (28) ......... PASSED
 
-======================== 60 passed, 1 warning in 8.52s ========================
+======================== 61 passed, 1 warning in 8.93s ========================
 ```
 
 ## Live Ollama Execution Evidence (`qwen2.5:3b`)
